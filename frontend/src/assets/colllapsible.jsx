@@ -2,7 +2,7 @@ import {
     Collapsible,
     CollapsibleContent,
     CollapsibleTrigger,
-} from "@/components/ui/collapsible"
+} from "frontend/src/components/ui/collapsible.jsx"
 
 export default function Col (){
     return (
