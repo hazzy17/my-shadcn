@@ -99,3 +99,10 @@ npm run build
 This will create a `dist/` folder in the `frontend/` directory.
 
 Open your browser to the Local URL provided by the frontend terminal (usually `http://localhost:5173` or `5174`).
+
+#### 4. How to push to github
+git status
+git checkout -b feature-branch
+git add .
+git commit -m "your commit message"
+git push -u origin feature-branch
