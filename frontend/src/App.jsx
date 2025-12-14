@@ -1,11 +1,24 @@
-import { ContactCard } from "./components/ContactCard"
+import React from "react";
+import Header from "./components/sections/Header";
+import Hero from "./components/sections/Hero";
+import Skills from "./components/sections/Skills";
+import Projects from "./components/sections/Projects";
+import About from "./components/sections/About";
+import Contact from "./components/sections/Contact";
+import Footer from "./components/sections/Footer";
 
 function App() {
     return (
-        <>
-            <ContactCard />
-        </>
-    )
+        <main className="min-h-screen bg-background font-sans antialiased text-foreground overflow-x-hidden">
+            <Header />
+            <Hero />
+            <Skills />
+            <Projects />
+            <About />
+            <Contact />
+            <Footer />
+        </main>
+    );
 }
 
-export default App
+export default App;

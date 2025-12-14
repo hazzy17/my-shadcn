@@ -16,7 +16,7 @@ my-shadcn/
     ├── src/
     │   ├── components/
     │   │   ├── ui/            # Reusable UI components (shadcn)
-    │   │   └── ContactCard.jsx # The Contact Form Component
+    │   │   └── contactCard.jsx # The Contact Form Component
     │   ├── lib/
     │   │   └── utils.js       # Utility functions (cn)
     │   ├── App.jsx            # Main Frontend Component
@@ -35,7 +35,7 @@ This file runs the server. It accepts `POST` requests from the frontend and send
 - **Endpoint**: `/send-email`
 - **CORS**: Configured to allow requests from `localhost:5173` and `localhost:5174`.
 
-### B. Frontend (`frontend/src/components/ContactCard.jsx`)
+### B. Frontend (`frontend/src/components/contactCard.jsx`)
 This component renders the form and sends the data to the backend.
 - **Library**: Uses `axios` to make HTTP requests.
 - **Connection**: `axios.post("http://localhost:8000/send-email", formData)`
@@ -56,7 +56,7 @@ EMAIL_PASSWORD=conr pgxd rkei dqpw
 
 ### Error 2: "Failed to resolve import .../Cad"
 - **Cause**: Typo in `App.jsx` (`import ... from "./components/Cad"`).
-- **Fix**: Created `ContactCard.jsx` and corrected import to `./components/ContactCard`.
+- **Fix**: Created `contactCard.jsx` and corrected import to `./components/ContactCard`.
 
 ### Error 3: "Failed to resolve import frontend/src/lib/utils.js"
 - **Cause**: Moving files to `frontend/` broke absolute imports in shadcn components.
