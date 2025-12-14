@@ -62,7 +62,10 @@
     * {
         @apply border-border;
     }
+    html {
+        scroll-behavior: smooth;
+    }
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground min-h-screen antialiased selection:bg-teal-500/30;
     }
 }
