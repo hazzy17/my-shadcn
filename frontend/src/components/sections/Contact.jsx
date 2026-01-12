@@ -26,7 +26,8 @@ export default function Contact() {
         e.preventDefault();
         setStatus("sending");
         try {
-            await axios.post("http://localhost:8000/send-email", {
+            const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+            await axios.post(`${apiUrl}/send-email`, {
                 sender_name: formData.name,
                 sender_email: formData.email,
                 message: formData.message,
