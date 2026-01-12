@@ -3,7 +3,8 @@ import { Link } from "react-scroll";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import logo from "../img/logo.png";
+
+
 
 export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false);
