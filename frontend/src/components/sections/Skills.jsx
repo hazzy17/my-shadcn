@@ -4,10 +4,10 @@ import { Code, Layout, Database, Smartphone, Globe, Cloud, GitBranch, Terminal }
 import { Card, CardContent } from "@/components/ui/card";
 
 const skills = [
-    { name: "Frontend Dev", icon: Layout, description: "React, Tailwind, Next.js" },
-    { name: "Backend Dev", icon: Database, description: "Node.js, PostgreSQL, Python" },
+    { name: "Frontend Dev", icon: Layout, description: "React, Vite, Tailwind CSS" },
+    { name: "Backend Dev", icon: Database, description: "Spring Boot, Fast API, PostgreSQL" },
     { name: "Mobile App", icon: Smartphone, description: "React Native, Expo" },
-    { name: "Web Design", icon: Globe, description: "Figma, UI/UX Principles" },
+    { name: "System Design", icon: Globe, description: "Flowcharting, Architecture" },
     { name: "Cloud Services", icon: Cloud, description: "AWS, Vercel, Firebase" },
     { name: "Version Control", icon: GitBranch, description: "Git, GitHub, GitLab" },
     { name: "Clean Code", icon: Code, description: "TypeScript, ESLint, Prettier" },

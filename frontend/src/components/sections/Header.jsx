@@ -38,7 +38,7 @@ export default function Header() {
                     <div className="flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-xl">
                         <img src={logo} alt="logo" className="w-full h-full object-cover" />
                     </div>
-                    <span className="text-xl font-bold dark:text-white tracking-tight">Group Neo</span>
+                    <span className="text-xl font-bold dark:text-white tracking-tight">Peter Anyona</span>
                 </div>
 
                 {/* Desktop Nav */}

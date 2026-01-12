@@ -35,9 +35,11 @@ export default function Hero() {
                                 View My Work <ArrowRight className="ml-2 w-4 h-4" />
                             </Button>
                         </Link>
-                        <Button variant="outline" size="lg" className="rounded-full border-neutral-300 dark:border-neutral-700">
-                            Download CV <Download className="ml-2 w-4 h-4" />
-                        </Button>
+                        <a href="http://localhost:8000/download-cv" target="_blank" rel="noopener noreferrer">
+                            <Button variant="outline" size="lg" className="rounded-full border-neutral-300 dark:border-neutral-700">
+                                Download CV <Download className="ml-2 w-4 h-4" />
+                            </Button>
+                        </a>
                     </div>
                 </motion.div>
 

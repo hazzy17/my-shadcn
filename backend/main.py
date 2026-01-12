@@ -10,6 +10,11 @@ from dotenv import load_dotenv
 
 load_dotenv("portfolio.env")
 
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+# ... (rest of code)
+
 # Debug: Check credentials
 if not os.getenv("EMAIL_USER") or not os.getenv("EMAIL_PASSWORD"):
     print("WARNING: Email credentials not found in environment variables.")
@@ -26,6 +31,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Serve static files (optional, if you want direct access)
+# app.mount("/static", StaticFiles(directory="static"), name="static")
+
+@app.get("/download-cv")
+async def download_cv():
+    file_path = "static/resume.docx"
+    if os.path.exists(file_path):
+        return FileResponse(file_path, media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document", filename="Peter_Anyona_CV.docx")
+    return {"error": "File not found"}
 
 class MessageRequest(BaseModel):
     message: str
