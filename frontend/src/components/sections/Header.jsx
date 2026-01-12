@@ -35,8 +35,8 @@ export default function Header() {
         >
             <div className="container mx-auto px-6 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-xl">
-                        <img src={logo} alt="logo" className="w-full h-full object-cover" />
+                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-xl hidden">
+                        {/* Logo removed */}
                     </div>
                     <span className="text-xl font-bold dark:text-white tracking-tight">Peter Anyona</span>
                 </div>

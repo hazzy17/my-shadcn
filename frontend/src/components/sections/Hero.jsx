@@ -3,14 +3,12 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-scroll";
-import heroimage from "../img/ps1.jpeg";
+import heroImage from "../img/hero-image.png";
+import heroVideo from "../img/hero-video.mp4";
 
 export default function Hero() {
     return (
         <section id="home" className="relative min-h-screen flex items-center pt-20 overflow-hidden bg-neutral-50 dark:bg-neutral-950">
-
-            {/* <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-600 rounded-full -translate-y-1/2 translate-x-1/2" /> */}
-            {/* <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-500 rounded-full translate-y-1/2 -translate-x-1/2" /> */}
 
             <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
                 <motion.div
@@ -49,11 +47,12 @@ export default function Hero() {
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                     className="relative hidden lg:block"
                 >
-                    <div className="relative w-full aspect-square max-w-[500px] mx-auto">
-
-                        <div className="absolute inset-0 bg-gradient-to-tr from-teal-500 to-blue-600 rounded-[2rem] rotate-3 opacity-20 blur-lg" />
-                        <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-800 rounded-[2rem] border border-white/20 shadow-2xl overflow-hidden flex items-center justify-center">
-                            <span className="text-neutral-400 font-medium"><img src={heroimage} alt="heroimage" /></span>
+                    <div className="relative w-full aspect-square max-w-[500px] mx-auto grid grid-rows-2 gap-4">
+                        <div className="relative rounded-2xl overflow-hidden shadow-xl border border-white/20">
+                            <img src={heroImage} alt="Hero" className="w-full h-full object-cover" />
+                        </div>
+                        <div className="relative rounded-2xl overflow-hidden shadow-xl border border-white/20">
+                            <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                         </div>
                     </div>
                 </motion.div>

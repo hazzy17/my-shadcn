@@ -8,7 +8,7 @@ export default function Footer() {
                 <div>
                     <span className="text-xl font-bold text-white">Peter Anyona</span>
                     <p className="text-sm text-white mt-2">
-                        © {new Date().getFullYear()} Peter Anyona. All rights reserved.
+                        © Peter Anyona. All rights reserved.
                     </p>
                 </div>
 
