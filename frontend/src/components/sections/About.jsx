@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Play } from "lucide-react";
-import aboutvideo from "../img/SUEE.mp4";
+import aboutvideo from "../img/about-video.mp4";
 
 export default function About() {
     return (

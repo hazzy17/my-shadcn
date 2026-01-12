@@ -4,7 +4,6 @@ import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-scroll";
 import heroImage from "../img/hero-image.png";
-import heroVideo from "../img/hero-video.mp4";
 
 export default function Hero() {
     return (
@@ -47,12 +46,10 @@ export default function Hero() {
                     transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
                     className="relative hidden lg:block"
                 >
-                    <div className="relative w-full aspect-square max-w-[500px] mx-auto grid grid-rows-2 gap-4">
-                        <div className="relative rounded-2xl overflow-hidden shadow-xl border border-white/20">
-                            <img src={heroImage} alt="Hero" className="w-full h-full object-cover" />
-                        </div>
-                        <div className="relative rounded-2xl overflow-hidden shadow-xl border border-white/20">
-                            <video src={heroVideo} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                    <div className="relative w-full aspect-square max-w-[500px] mx-auto">
+                        <div className="absolute inset-0 bg-gradient-to-tr from-teal-500 to-blue-600 rounded-[2rem] rotate-3 opacity-20 blur-lg" />
+                        <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-800 rounded-[2rem] border border-white/20 shadow-2xl overflow-hidden flex items-center justify-center">
+                            <span className="text-neutral-400 font-medium"><img src={heroImage} alt="heroimage" className="w-full h-full object-cover" /></span>
                         </div>
                     </div>
                 </motion.div>
