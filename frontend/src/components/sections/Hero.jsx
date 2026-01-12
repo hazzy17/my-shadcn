@@ -49,7 +49,7 @@ export default function Hero() {
                     <div className="relative w-full aspect-square max-w-[500px] mx-auto">
                         <div className="absolute inset-0 bg-gradient-to-tr from-teal-500 to-blue-600 rounded-[2rem] rotate-3 opacity-20 blur-lg" />
                         <div className="absolute inset-0 bg-neutral-200 dark:bg-neutral-800 rounded-[2rem] border border-white/20 shadow-2xl overflow-hidden flex items-center justify-center">
-                            <span className="text-neutral-400 font-medium"><img src={heroImage} alt="heroimage" className="w-full h-full object-cover" /></span>
+                            <span className="text-neutral-400 font-medium"><img src={heroImage} alt="heroimage" className="w-full h-full object-cover object-top" /></span>
                         </div>
                     </div>
                 </motion.div>
