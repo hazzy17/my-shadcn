@@ -9,7 +9,7 @@ import Footer from "./components/sections/Footer";
 
 function App() {
     return (
-        <main className="min-h-screen bg-background font-sans antialiased text-foreground overflow-x-hidden">
+        <main className="min-h-screen bg-[url('/page-bg.jpeg')] bg-cover bg-fixed bg-center font-sans antialiased text-neutral-900 overflow-x-hidden">
             <Header />
             <Hero />
             <Skills />

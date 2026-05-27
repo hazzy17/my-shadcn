@@ -41,100 +41,111 @@ export default function Contact() {
     };
 
     return (
-        <section id="contact" className="py-24 bg-neutral-100 dark:bg-neutral-900">
-            <div className="container mx-auto px-6">
-                <div className="grid lg:grid-cols-2 gap-12">
+        <section id="contact" className="relative py-24 bg-white/90 backdrop-blur-md overflow-hidden">
+            <div className="container mx-auto px-6 relative z-10">
+                <div className="grid lg:grid-cols-12 gap-12 items-center">
                     {/* Left Side: Contact Info */}
                     <motion.div
-                        initial={{ opacity: 0, x: -30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="space-y-8"
+                        transition={{ duration: 0.6 }}
+                        className="space-y-8 lg:col-span-5"
                     >
                         <div>
-                            <h2 className="text-3xl md:text-5xl font-bold mb-6 dark:text-white">Let's Work Together</h2>
-                            <p className="text-lg text-neutral-600 dark:text-neutral-400 max-w-md">
-                                Have a project in mind or just want to say hi? I'm always open to discussing new opportunities and ideas.
+                            <h2 className="text-4xl md:text-5xl font-bold font-display tracking-tight text-neutral-900 mb-6">
+                                Let's Work <br />
+                                <span className="text-[#0d5e65] font-extrabold">Together</span>
+                            </h2>
+                            <p className="text-neutral-600 font-sans leading-relaxed text-base max-w-sm">
+                                Have a project in mind or want to explore collaboration opportunities? Send a message and let's construct something impact-focused.
                             </p>
                         </div>
 
-                        <div className="space-y-6">
-                            <Card className="border-none shadow-none bg-transparent">
-                                <CardContent className="p-0 flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400">
-                                        <Mail className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-medium text-neutral-500 dark:text-neutral-500">Email</p>
-                                        <a href="mailto:hello@example.com" className="text-lg font-semibold dark:text-white hover:text-teal-600 transition">peteronhoke62@gmail.com</a>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                            <Card className="border-none shadow-none bg-transparent">
-                                <CardContent className="p-0 flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400">
-                                        <Phone className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-medium text-neutral-500 dark:text-neutral-500">Phone</p>
-                                        <a href="tel:+254757611486" className="text-lg font-semibold dark:text-white hover:text-teal-600 transition">+254 757 611 486</a>
-                                    </div>
-                                </CardContent>
-                            </Card>
-                            <Card className="border-none shadow-none bg-transparent">
-                                <CardContent className="p-0 flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center text-teal-600 dark:text-teal-400">
-                                        <MapPin className="w-6 h-6" />
-                                    </div>
-                                    <div>
-                                        <p className="text-sm font-medium text-neutral-500 dark:text-neutral-500">Location</p>
-                                        <p className="text-lg font-semibold dark:text-white">Nairobi, Kenya</p>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                        <div className="space-y-6 pt-2">
+                            <div className="flex items-center gap-4 group">
+                                <div className="w-12 h-12 rounded-2xl bg-neutral-950 flex items-center justify-center text-white transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
+                                    <Mail className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider font-display">Email</p>
+                                    <a href="mailto:peteronhoke62@gmail.com" className="text-base font-semibold font-sans text-neutral-800 hover:text-[#0d5e65] transition-colors mt-0.5 block">
+                                        peteronhoke62@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4 group">
+                                <div className="w-12 h-12 rounded-2xl bg-neutral-950 flex items-center justify-center text-white transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
+                                    <Phone className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider font-display">Phone</p>
+                                    <a href="tel:+254757611486" className="text-base font-semibold font-sans text-neutral-800 hover:text-[#ff3b5c] transition-colors mt-0.5 block">
+                                        +254 757 611 486
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center gap-4 group">
+                                <div className="w-12 h-12 rounded-2xl bg-neutral-950 flex items-center justify-center text-white transition-transform group-hover:scale-105 shadow-sm flex-shrink-0">
+                                    <MapPin className="w-5 h-5 text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-xs font-semibold text-neutral-400 uppercase tracking-wider font-display">Location</p>
+                                    <p className="text-base font-semibold font-sans text-neutral-800 mt-0.5">
+                                        Nairobi, Kenya
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </motion.div>
 
                     {/* Right Side: Form */}
                     <motion.div
-                        initial={{ opacity: 0, x: 30 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
+                        transition={{ duration: 0.6, delay: 0.2 }}
+                        className="lg:col-span-7"
                     >
-                        <Card className="border-neutral-200 dark:border-neutral-800 bg-white dark:bg-black shadow-xl">
+                        <Card className="border border-neutral-200 bg-neutral-50 shadow-md rounded-2xl overflow-hidden">
+                            <div className="h-1.5 bg-[#0d5e65]" />
                             <CardContent className="p-8">
-                                <form onSubmit={handleSubmit} className="space-y-6">
-                                    <div className="space-y-2">
-                                        <label htmlFor="name" className="text-sm font-medium dark:text-neutral-200">
-                                            Name
-                                        </label>
-                                        <Input
-                                            id="name"
-                                            name="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            required
-                                            placeholder="Your Name"
-                                            className="bg-neutral-50 dark:bg-neutral-900"
-                                        />
+                                <form onSubmit={handleSubmit} className="space-y-5">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                                        <div className="space-y-2">
+                                            <label htmlFor="name" className="text-xs font-semibold uppercase tracking-wider text-neutral-500 font-display">
+                                                Name
+                                            </label>
+                                            <Input
+                                                id="name"
+                                                name="name"
+                                                value={formData.name}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder="Your Name"
+                                                className="bg-white border-neutral-250 focus:border-[#0d5e65] focus:ring-[#0d5e65]/10 text-neutral-900 placeholder-neutral-400 rounded-xl"
+                                            />
+                                        </div>
+                                        <div className="space-y-2">
+                                            <label htmlFor="email" className="text-xs font-semibold uppercase tracking-wider text-neutral-500 font-display">
+                                                Email Address
+                                            </label>
+                                            <Input
+                                                id="email"
+                                                name="email"
+                                                type="email"
+                                                value={formData.email}
+                                                onChange={handleChange}
+                                                required
+                                                placeholder="your.email@example.com"
+                                                className="bg-white border-neutral-250 focus:border-[#0d5e65] focus:ring-[#0d5e65]/10 text-neutral-900 placeholder-neutral-400 rounded-xl"
+                                            />
+                                        </div>
                                     </div>
                                     <div className="space-y-2">
-                                        <label htmlFor="email" className="text-sm font-medium dark:text-neutral-200">
-                                            Email
-                                        </label>
-                                        <Input
-                                            id="email"
-                                            name="email"
-                                            type="email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            required
-                                            placeholder="your.email@example.com"
-                                            className="bg-neutral-50 dark:bg-neutral-900"
-                                        />
-                                    </div>
-                                    <div className="space-y-2">
-                                        <label htmlFor="message" className="text-sm font-medium dark:text-neutral-200">
+                                        <label htmlFor="message" className="text-xs font-semibold uppercase tracking-wider text-neutral-500 font-display">
                                             Message
                                         </label>
                                         <Textarea
@@ -143,44 +154,46 @@ export default function Contact() {
                                             value={formData.message}
                                             onChange={handleChange}
                                             required
-                                            placeholder="How can I help you?"
+                                            placeholder="How can I help construct your project?"
                                             rows={5}
-                                            className="resize-none bg-neutral-50 dark:bg-neutral-900"
+                                            className="resize-none bg-white border-neutral-250 focus:border-[#0d5e65] focus:ring-[#0d5e65]/10 text-neutral-900 placeholder-neutral-400 rounded-xl"
                                         />
                                     </div>
 
-                                    <Button
-                                        type="submit"
-                                        disabled={status === "sending"}
-                                        className="w-full h-12 bg-teal-600 hover:bg-teal-700 text-white text-base"
-                                    >
-                                        {status === "sending" ? (
-                                            <>
-                                                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...
-                                            </>
-                                        ) : (
-                                            <>
-                                                Send Message <Send className="ml-2 h-4 w-4" />
-                                            </>
-                                        )}
-                                    </Button>
+                                    <div className="flex justify-start">
+                                        <Button
+                                            type="submit"
+                                            disabled={status === "sending"}
+                                            className="w-full md:w-auto px-8 h-12 bg-[#0d5e65] hover:bg-[#114b50] text-white hover:text-white transition-colors font-semibold rounded-xl text-base mt-2 shadow-sm flex items-center justify-center"
+                                        >
+                                            {status === "sending" ? (
+                                                <>
+                                                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Transmitting Message...
+                                                </>
+                                            ) : (
+                                                <>
+                                                    Send Message <Send className="ml-2 h-4 w-4" />
+                                                </>
+                                            )}
+                                        </Button>
+                                    </div>
 
                                     {status === "success" && (
                                         <motion.p
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            className="text-center text-sm text-green-600 dark:text-green-400 font-medium bg-green-50 dark:bg-green-900/20 p-3 rounded-lg"
+                                            className="text-center text-sm text-green-700 font-semibold bg-green-50 border border-green-200 p-4 rounded-xl"
                                         >
-                                            Message sent successfully! I'll get back to you soon.
+                                            Message transmitted successfully! I will respond shortly.
                                         </motion.p>
                                     )}
                                     {status === "error" && (
                                         <motion.p
                                             initial={{ opacity: 0, y: 10 }}
                                             animate={{ opacity: 1, y: 0 }}
-                                            className="text-center text-sm text-red-600 dark:text-red-400 font-medium bg-red-50 dark:bg-red-900/20 p-3 rounded-lg"
+                                            className="text-center text-sm text-red-700 font-semibold bg-red-50 border border-red-200 p-4 rounded-xl"
                                         >
-                                            Failed to send message. Please try again later.
+                                            Transmission failed. Please try again.
                                         </motion.p>
                                     )}
                                 </form>

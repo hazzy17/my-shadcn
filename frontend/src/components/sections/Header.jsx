@@ -1,100 +1,98 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-scroll";
-import { Menu, X } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Menu, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-
+const navItems = [
+    { name: "Home", href: "#home" },
+    { name: "Skills", href: "#skills" },
+    { name: "Projects", href: "#projects" },
+    { name: "About", href: "#about" },
+    { name: "Contact", href: "#contact" },
+];
 
 export default function Header() {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
+            if (window.scrollY > 20) {
+                setScrolled(true);
+            } else {
+                setScrolled(false);
+            }
         };
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    const navItems = [
-        { name: "Home", to: "home" },
-        { name: "Work", to: "projects" },
-        { name: "Skills", to: "skills" },
-        { name: "About", to: "about" },
-    ];
-
     return (
         <header
-            className={cn(
-                "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
-                isScrolled
-                    ? "bg-white/80 dark:bg-black/80 backdrop-blur-md border-neutral-200 dark:border-neutral-800 py-3"
-                    : "bg-white border-transparent py-5"
-            )}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+                scrolled
+                    ? "bg-white/95 backdrop-blur-md border-b border-neutral-200/80 py-4 shadow-sm"
+                    : "bg-white/80 backdrop-blur-sm py-5"
+            }`}
         >
-            <div className="container mx-auto px-6 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-full bg-black dark:bg-white text-white dark:text-black font-bold text-xl hidden">
-                        {/* Logo removed */}
-                    </div>
-                    <span className="text-xl font-bold dark:text-white tracking-tight">Peter Anyona</span>
-                </div>
+            <nav className="container mx-auto px-6 flex justify-between items-center">
+                {/* Logo */}
+                <a href="#home" className="flex items-center gap-2.5 text-xl font-bold font-display tracking-tight text-neutral-900">
+                    <img src="/logo.jpg" alt="Logo" className="w-8 h-8 rounded-lg object-cover border border-neutral-200" />
+                    <span>Peter Anyona</span>
+                </a>
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-8">
+                {/* Desktop Navigation */}
+                <div className="hidden md:flex items-center gap-8">
                     {navItems.map((item) => (
-                        <Link
+                        <a
                             key={item.name}
-                            to={item.to}
-                            smooth={true}
-                            duration={500}
-                            spy={true}
-                            offset={-70} // Adjust for header height
-                            className="text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-teal-600 dark:hover:text-teal-400 cursor-pointer transition-colors"
-                            activeClass="text-teal-600 dark:text-teal-400 font-semibold"
+                            href={item.href}
+                            className="text-sm font-semibold font-sans text-neutral-600 hover:text-[#0d5e65] transition-colors"
                         >
                             {item.name}
-                        </Link>
+                        </a>
                     ))}
-                    <Link to="contact" smooth={true} duration={500} offset={-70}>
-                        <Button variant="default" className="bg-teal-600 hover:bg-teal-700 text-white rounded-full px-6">
-                            Contact Me
+                    
+                    <a href="/peter-anyona-cv.pdf" download="Peter_Anyona_CV.pdf">
+                        <Button className="bg-[#0d5e65] hover:bg-[#114b50] text-white hover:text-white rounded-full font-semibold px-5 transition-colors">
+                            Resume <Download className="w-4 h-4 ml-1.5" />
                         </Button>
-                    </Link>
-                </nav>
+                    </a>
+                </div>
 
-                {/* Mobile Menu Toggle */}
-                <button
-                    className="md:hidden text-neutral-800 dark:text-neutral-200"
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                >
-                    {mobileMenuOpen ? <X /> : <Menu />}
-                </button>
+                {/* Mobile Menu Button */}
+                <div className="md:hidden flex items-center gap-4">
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="p-2 text-neutral-600 hover:text-neutral-900 focus:outline-none"
+                    >
+                        {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </button>
+                </div>
+            </nav>
 
-                {/* Mobile Nav Overlay */}
-                {mobileMenuOpen && (
-                    <div className="absolute top-full left-0 w-full bg-white dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 p-6 flex flex-col gap-4 shadow-xl md:hidden">
+            {/* Mobile Navigation Dropdown */}
+            {isOpen && (
+                <div className="md:hidden bg-white border-b border-neutral-200 py-6 px-6 absolute top-full left-0 right-0 shadow-lg space-y-4">
+                    <div className="flex flex-col gap-4">
                         {navItems.map((item) => (
-                            <Link
+                            <a
                                 key={item.name}
-                                to={item.to}
-                                smooth={true}
-                                duration={500}
-                                offset={-70}
-                                className="text-lg font-medium text-neutral-800 dark:text-neutral-200"
-                                onClick={() => setMobileMenuOpen(false)}
+                                href={item.href}
+                                onClick={() => setIsOpen(false)}
+                                className="text-base font-semibold font-sans text-neutral-600 hover:text-[#0d5e65] py-2 transition-colors border-b border-neutral-50/50"
                             >
                                 {item.name}
-                            </Link>
+                            </a>
                         ))}
-                        <Link to="contact" smooth={true} duration={500} onClick={() => setMobileMenuOpen(false)}>
-                            <Button className="w-full bg-teal-600 hover:bg-teal-700 text-white">Contact Me</Button>
-                        </Link>
+                        <a href="/peter-anyona-cv.pdf" download="Peter_Anyona_CV.pdf" onClick={() => setIsOpen(false)}>
+                            <Button className="w-full bg-[#0d5e65] hover:bg-[#114b50] text-white hover:text-white rounded-full font-semibold justify-center py-5 transition-colors">
+                                Resume <Download className="w-4 h-4 ml-1.5" />
+                            </Button>
+                        </a>
                     </div>
-                )}
-            </div>
+                </div>
+            )}
         </header>
     );
 }
